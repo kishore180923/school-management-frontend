@@ -1,65 +1,77 @@
-import Image from "next/image";
+import Link from "next/link";
+import { GraduationCap, ShieldCheck, UserCog, User } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-6">
+      <div className="max-w-4xl w-full space-y-12">
+        <div className="text-center space-y-4">
+          <div className="flex justify-center">
+            <div className="bg-blue-600 p-3 rounded-2xl shadow-lg shadow-blue-200">
+              <GraduationCap size={48} className="text-white" />
+            </div>
+          </div>
+          <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">
+            EduSmart <span className="text-blue-600">LMS</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-gray-600 max-w-xl mx-auto">
+            Welcome to the modern school management system. Please select your portal to continue.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              role: "Admin",
+              href: "/login?role=Admin",
+              icon: ShieldCheck,
+              color: "text-blue-600",
+              bgColor: "bg-blue-50",
+              description: "Manage system users, classes, and overall school operations."
+            },
+            {
+              role: "Teacher",
+              href: "/login?role=Teacher",
+              icon: UserCog,
+              color: "text-green-600",
+              bgColor: "bg-green-50",
+              description: "Access your classes, manage assignments, and track students."
+            },
+            {
+              role: "Student",
+              href: "/login?role=ST1",
+              icon: User,
+              color: "text-purple-600",
+              bgColor: "bg-purple-50",
+              description: "View your courses, progress, and upcoming deadlines."
+            },
+          ].map((portal) => (
+            <Link 
+              key={portal.role} 
+              href={portal.href}
+              className="group bg-white p-8 rounded-3xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className={`${portal.bgColor} ${portal.color} w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                <portal.icon size={28} />
+              </div>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">{portal.role} Portal</h2>
+              <p className="text-gray-500 text-sm leading-relaxed mb-6">
+                {portal.description}
+              </p>
+              <div className="flex items-center text-sm font-semibold text-blue-600">
+                Enter Portal 
+                <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
+        
+        <div className="text-center">
+          <p className="text-sm text-gray-400">
+            Powered by EduSmart Tech &copy; 2026. All rights reserved.
+          </p>
+        </div>
+      </div>
     </div>
   );
 }
